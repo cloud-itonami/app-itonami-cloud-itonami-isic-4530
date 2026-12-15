@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4530
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.autopartsretailops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4530")
+  (:iri-base "https://itonami.cloud/ns/auto-parts-retail-ops#")
+
+  (class :auto-parts-retail-ops/PartsInventoryItem
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-parts-retail-ops/DomainGovernedArtifact])
+    (:primary-key :auto-parts-retail-ops/entityId)
+    (:required [:auto-parts-retail-ops/entityId :auto-parts-retail-ops/skuCode :auto-parts-retail-ops/partName :auto-parts-retail-ops/categoryCode :auto-parts-retail-ops/quantityOnHand :auto-parts-retail-ops/reorderPoint :auto-parts-retail-ops/unitCostYen])
+    (:invariant "quantityOnHand >= reorderPoint OR an active RestockingSchedule exists for this item")
+    (:meaning "Enforces that inventory levels never drop below reorderPoint without a triggered restocking schedule."))
+
+  (class :auto-parts-retail-ops/SalesRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-parts-retail-ops/DomainGovernedArtifact])
+    (:primary-key :auto-parts-retail-ops/entityId)
+    (:required [:auto-parts-retail-ops/entityId :auto-parts-retail-ops/transactionId :auto-parts-retail-ops/soldAt :auto-parts-retail-ops/totalAmountYen :auto-parts-retail-ops/paymentMethod :auto-parts-retail-ops/customerRef])
+    (:invariant "IF item has ComplianceFlag with severity in [high, critical] AND isResolved = false THEN block sale")
+    (:meaning "Prevents sales of parts items that carry an unresolved high-severity compliance flag."))
+
+  (class :auto-parts-retail-ops/ComplianceFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-parts-retail-ops/DomainGovernedArtifact])
+    (:primary-key :auto-parts-retail-ops/entityId)
+    (:required [:auto-parts-retail-ops/entityId :auto-parts-retail-ops/flagType :auto-parts-retail-ops/severity :auto-parts-retail-ops/raisedAt :auto-parts-retail-ops/resolvedAt :auto-parts-retail-ops/isResolved])
+    (:invariant "scheduleDate >= placedAt + supplier.leadTimeDays for every linked SupplierProcurementOrder")
+    (:meaning "Coordinates restocking schedules with supplier lead times to ensure timely replenishment."))
+
+  (class :auto-parts-retail-ops/SupplierProcurementOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-parts-retail-ops/DomainGovernedArtifact])
+    (:primary-key :auto-parts-retail-ops/entityId)
+    (:required [:auto-parts-retail-ops/entityId :auto-parts-retail-ops/orderNumber :auto-parts-retail-ops/placedAt :auto-parts-retail-ops/expectedDeliveryAt :auto-parts-retail-ops/totalCostYen :auto-parts-retail-ops/status])
+    (:invariant "SalesRecord entries are append-only; no mutation after initial creation")
+    (:meaning "Maintains an immutable append-only log of all sales records for transparency and regulatory compliance."))
+
+  (class :auto-parts-retail-ops/RestockingSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-parts-retail-ops/DomainGovernedArtifact])
+    (:primary-key :auto-parts-retail-ops/entityId)
+    (:required [:auto-parts-retail-ops/entityId :auto-parts-retail-ops/scheduleDate :auto-parts-retail-ops/isUrgent :auto-parts-retail-ops/estimatedQuantity :auto-parts-retail-ops/notes])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A coordinated schedule entry that links inventory levels to procurement timing for a specific parts category."))
+
+  (class :auto-parts-retail-ops/PartsSupplier
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-parts-retail-ops/DomainGovernedArtifact])
+    (:primary-key :auto-parts-retail-ops/entityId)
+    (:required [:auto-parts-retail-ops/entityId :auto-parts-retail-ops/supplierName :auto-parts-retail-ops/contactPhone :auto-parts-retail-ops/leadTimeDays :auto-parts-retail-ops/isApproved :auto-parts-retail-ops/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An external supplier entity from which the retailer procures auto parts and accessories."))
+
+  (relation :auto-parts-retail-ops/salesRecordContainsItem
+    (:from :auto-parts-retail-ops/SalesRecord)
+    (:to :auto-parts-retail-ops/PartsInventoryItem)
+    (:foreign-key :auto-parts-retail-ops/entityId))
+
+  (relation :auto-parts-retail-ops/complianceFlagRaisedOnItem
+    (:from :auto-parts-retail-ops/ComplianceFlag)
+    (:to :auto-parts-retail-ops/PartsInventoryItem)
+    (:foreign-key :auto-parts-retail-ops/entityId))
+
+  (relation :auto-parts-retail-ops/procurementOrderFromSupplier
+    (:from :auto-parts-retail-ops/SupplierProcurementOrder)
+    (:to :auto-parts-retail-ops/PartsSupplier)
+    (:foreign-key :auto-parts-retail-ops/entityId))
+
+  (relation :auto-parts-retail-ops/restockingScheduleCoversItem
+    (:from :auto-parts-retail-ops/RestockingSchedule)
+    (:to :auto-parts-retail-ops/PartsInventoryItem)
+    (:foreign-key :auto-parts-retail-ops/entityId))
+
+  (relation :auto-parts-retail-ops/restockingScheduleTriggersOrder
+    (:from :auto-parts-retail-ops/RestockingSchedule)
+    (:to :auto-parts-retail-ops/SupplierProcurementOrder)
+    (:foreign-key :auto-parts-retail-ops/entityId))
+
+  (action :auto-parts-retail-ops/log-parts-sale
+    (:target :auto-parts-retail-ops/SalesRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new sales transaction for one or more parts inventory items, decrementing stock levels."))
+
+  (action :auto-parts-retail-ops/raise-compliance-flag
+    (:target :auto-parts-retail-ops/ComplianceFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a parts inventory item or sales record for counterfeit, recall, or compatibility concern."))
+
+  (action :auto-parts-retail-ops/place-procurement-order
+    (:target :auto-parts-retail-ops/SupplierProcurementOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new purchase order with a supplier to restock inventory at or below reorder point."))
+
+  (action :auto-parts-retail-ops/update-restocking-schedule
+    (:target :auto-parts-retail-ops/RestockingSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a restocking schedule entry based on inventory depletion signals."))
+
+  (action :auto-parts-retail-ops/approve-parts-supplier
+    (:target :auto-parts-retail-ops/PartsSupplier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a supplier as approved after vetting, enabling procurement orders to be placed."))
+
+)
