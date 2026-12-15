@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-453-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4530",
+  "ontologySha256": "a25fcf50942fa134c663587acbe65ced639fd442e97db39a31e357a6d921c433",
+  "ontologyMetadataSha256": "75ef63b9338e3676753687055ad92fb2df4cd5e1b99bf8358fcb179ff5843dae",
+  "sdkTreeSha256": "c5507677165c26811aea0833021f1e3d1c2bd737c0ef8037716a5e1af7cde2e5",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "376ed060fa2972e523f840e26de9597e4b0d5de3e4114f904ddef611c691b9b2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "39d6733ddfd99711918c5f59b24dd9183b0abbd31d8182e00179e33796f17671"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0af7d0c464d69d1f43969be3c55cebd92d5ed3a95c26d130212a3f1a7231ae5b"
+    },
+    {
+      "path": "sdk/ontology/actions/approvePartsSupplier.ts",
+      "sha256": "4571ce8af332c7aefe81c9638f57c7be60eba78a8a43c38a500de7f40367999f"
+    },
+    {
+      "path": "sdk/ontology/actions/logPartsSale.ts",
+      "sha256": "8cd3fd6bf0ab6ccee6937b3c69d7f62777cd7392ce261c97e111b7fe47d763f5"
+    },
+    {
+      "path": "sdk/ontology/actions/placeProcurementOrder.ts",
+      "sha256": "9e01d59cef543b53c19db7bc8a78ae761ac95ef8a94bf50c3d4f6b72634f22b9"
+    },
+    {
+      "path": "sdk/ontology/actions/raiseComplianceFlag.ts",
+      "sha256": "72339cf0015ae336d44dfe6e0c04dffcfaef16efe93853002b90b08da75def0c"
+    },
+    {
+      "path": "sdk/ontology/actions/updateRestockingSchedule.ts",
+      "sha256": "eca7425c166f477e4d12606c3f6db032621212441f8c45833a601fa16effd6e2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1cb259ea0424b603a0a2cf01466522256d3574c542cff891e504172aae28aa22"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "478863de09a035728c63cb3dc3007fa0bb0948e119153437db45420da4826a8f"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceFlag.ts",
+      "sha256": "06f22dde1438ccf8534809f8298cfadca8d8773d0ac11f4caef71fc37ac1af00"
+    },
+    {
+      "path": "sdk/ontology/objects/PartsInventoryItem.ts",
+      "sha256": "fd586876ab9517515e1f360e6a5dd0e48fe50e3cd5d2ea1b07eef1155b778701"
+    },
+    {
+      "path": "sdk/ontology/objects/PartsSupplier.ts",
+      "sha256": "502a96b7914ac16823be004f6d05f72063b088042030783f739566d4d35f5584"
+    },
+    {
+      "path": "sdk/ontology/objects/RestockingSchedule.ts",
+      "sha256": "0de4a8c3b05805f60e7e9ba3059baff11062bf4ec09c8523f0c552c575805b1e"
+    },
+    {
+      "path": "sdk/ontology/objects/SalesRecord.ts",
+      "sha256": "732c4941f4688e714269d379020575bacb4487f6463e110e18c0e39de78a6ef8"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplierProcurementOrder.ts",
+      "sha256": "849b9fba71b2d7a7fcef17a714d365c7b1142a2a3b85728cceda2a6ecadf3d86"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
