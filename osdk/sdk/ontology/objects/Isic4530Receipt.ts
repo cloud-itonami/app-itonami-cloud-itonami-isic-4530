@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PartsInventoryItem } from './PartsInventoryItem.js';
+import type { Isic4530SchemeEntry } from './Isic4530SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SalesRecord {
+export namespace Isic4530Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'customerRef'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'paymentMethod'
-    | 'soldAt'
-    | 'totalAmountYen'
-    | 'transactionId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly itemsInSale: PartsInventoryItem.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4530SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace SalesRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CustomerRef'
-     */
-    readonly customerRef: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace SalesRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PaymentMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly paymentMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoldAt'
+     *   display name: 'ReceiptId'
      */
-    readonly soldAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TotalAmountYen'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalAmountYen: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransactionId'
+     *   display name: 'RootCid'
      */
-    readonly transactionId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SalesRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SalesRecord, SalesRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4530Receipt, Isic4530Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SalesRecord.Props = keyof SalesRecord.Props,
-  > = $Osdk.Instance<SalesRecord, OPTIONS, K>;
+    K extends keyof Isic4530Receipt.Props = keyof Isic4530Receipt.Props,
+  > = $Osdk.Instance<Isic4530Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SalesRecord.Props = keyof SalesRecord.Props,
+    K extends keyof Isic4530Receipt.Props = keyof Isic4530Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SalesRecord extends $ObjectTypeDefinition {
+export interface Isic4530Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SalesRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4530Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SalesRecord.ObjectSet;
-    props: SalesRecord.Props;
-    linksType: SalesRecord.Links;
-    strictProps: SalesRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SalesRecord';
-    description: 'A logged transaction representing the sale of one or more parts to a customer.';
-    displayName: 'Sales Record';
+    objectSet: Isic4530Receipt.ObjectSet;
+    props: Isic4530Receipt.Props;
+    linksType: Isic4530Receipt.Links;
+    strictProps: Isic4530Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4530Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4530.';
+    displayName: 'ISIC-4530 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface SalesRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      itemsInSale: $ObjectMetadata.Link<PartsInventoryItem, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4530SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface SalesRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CustomerRef'
-       */
-      customerRef: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface SalesRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PaymentMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      paymentMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoldAt'
+       *   display name: 'ReceiptId'
        */
-      soldAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAmountYen'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalAmountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransactionId'
+       *   display name: 'RootCid'
        */
-      transactionId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SalesRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SalesRecord';
+    rid: 'ri.Isic4530Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SalesRecord = {
+export const Isic4530Receipt = {
   type: 'object',
-  apiName: 'SalesRecord',
+  apiName: 'Isic4530Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SalesRecord',
+    rid: 'ri.Isic4530Receipt',
   },
-} satisfies SalesRecord & { internalDoNotUseMetadata: { rid: string } } as SalesRecord;
+} satisfies Isic4530Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4530Receipt;
